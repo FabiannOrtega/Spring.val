@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de sesión | SPRING.VAL</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/login.css}" />
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="card-accent-line"></div>
+
+            <h2 class="logo-industrial mb-0">
+                SPRING<span class="dot">.</span>VAL
+            </h2>
+            <div th:if="${param.error}" class="alert alert-danger border-0 shadow-sm d-flex align-items-center mb-4" role="alert" style="background-color: rgba(220, 53, 69, 0.1); color: #dc3545; font-size: 0.85rem;">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <div>Credenciales inválidas. Verifique su usuario y contraseña.</div>
+            </div>
+
+            <div th:if="${param.logout}" class="alert alert-success border-0 shadow-sm d-flex align-items-center mb-4" role="alert" style="background-color: rgba(49, 126, 37, 0.1); color: #317E25; font-size: 0.85rem;">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <div>Sesión finalizada.</div>
+            </div>
+            <form th:action="@{/login}" method="post">
+                <div class="form-group mb-3">
+                    <label for="username" class="form-label">Usuario</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                        <input type="text" id="username" name="username" class="form-control" placeholder="Ingrese su usuario" required>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Ingrese su contraseña" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login mt-3">
+                    <i class="bi bi-box-arrow-in-right me-1"></i>Ingresar
+                </button>
+            </form>
+
+            <div class="register-link">
+                ¿Terminal no registrada? <a href="#">Solicitar acceso</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="waves-footer-section">
+        <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+            <defs>
+                <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+            </defs>
+            <g class="parallax">
+                <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(255, 255, 255, 0.3)" />
+                <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(71, 184, 53, 0.5)" />
+                <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(255, 255, 255, 0.2)" />
+                <use xlink:href="#gentle-wave" x="48" y="7" fill="#317E25" />
+            </g>
+        </svg>
+
+        <footer class="footer-industrial">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-md-start">
+                        &copy; 2026 <strong>SPRING.VAL</strong>
+                    </div>
+                    <div class="col-md-6 text-md-end footer-status">
+                        <span class="pulse-dot"></span> V1.0.0 |Desarrollado por Fabián Ortega
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPRING.VAL| 2026</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body class="vh-100 overflow-hidden">
+<div class="container-fluid p-0 h-100">
+    <div class="row g-0 h-100">
+
+        <!-- SIDEBAR -->
+        <nav class="col-md-2 sidebar-vs d-flex flex-column p-3 h-100">
+            <div class="logo-area mb-5 pt-2 px-2">
+                <h2 class="logo-industrial mb-0 text-white">
+                    SPRING<span class="dot text-info">.</span>VAL
+                </h2>
+            </div>
+            <div class="nav flex-column nav-pills flex-grow-1">
+
+                <div>Menú</div>
+
+                <a th:href="@{/}" class="nav-link text-white-50">
+                    <i class="bi bi-speedometer2 me-2"></i>Inicio
+                </a>
+
+                <a th:href="@{/departamentos}" class="nav-link text-white-50">
+                    <i class="bi bi-building me-2"></i>Departamentos
+                </a>
+
+                <a th:href="@{/usuarios}" class="nav-link text-white-50">
+                    <i class="bi bi-person-gear me-2"></i>Usuarios
+                </a>
+
+                <a th:href="@{/periodos}" class="nav-link text-white-50">
+                    <i class="bi bi-calendar-check me-2"></i>Periodos
+                </a>
+
+                <a th:href="@{/tipos-depreciacion}" class="nav-link text-white-50">
+                    <i class="bi bi-percent me-2"></i>Tipos de depreciación
+                </a>
+
+                <a th:href="@{/tipos-activos}" class="nav-link text-white-50">
+                    <i class="bi bi-collection me-2"></i>Tipos de activos
+                </a>
+
+                <a th:href="@{/activos}" class="nav-link text-white-50">
+                    <i class="bi bi-box-seam me-2"></i>Activos
+                </a>
+
+                <a th:href="@{/estado-activo-depreciacion}" class="nav-link text-white-50">
+                    <i class="bi bi-list-check me-2"></i>Estado activo
+                </a>
+
+                <a th:href="@{/calcular-depreciacion}" class="nav-link text-white-50">
+                    <i class="bi bi-calculator me-2"></i>Calc.depreciación
+                </a>
+
+                <a th:href="@{/consulta-historica}" class="nav-link text-white-50">
+                    <i class="bi bi-clipboard-data me-2"></i>Consulta historica
+                </a>
+
+                <a href="#" class="nav-link text-white-50 mt-auto" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                    <i class="bi bi-door-open me-2"></i>Salir
+                </a>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main class="col-md-10 d-flex flex-column h-100 bg-white">
+
+            <!-- HEADER -->
+            <header class="custom-header py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+                <div class="header-title">
+                    <span class="badge bg-light text-dark border">2026</span>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="text-muted small font-monospace">Powered by Java</span>
+                    <div class="system-status">
+                        <span class="pulse"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="px-5 pt-4">
+                <div th:replace="~{fragments/alertas :: alertas}"></div>
+            </div>
+
+            <!--(AQUI CARGAN TODAS LAS PAGINAS) -->
+            <div class="content-wrapper p-5 flex-grow-1 overflow-auto"
+                 layout:fragment="contenido">
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="footer-industrial py-2 px-4 border-top d-flex justify-content-between">
+                <span>V: 1.0.0</span>
+                <span>© 2026 Desarrollado por Fabian Ortega</span>
+            </footer>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/paginacion.js}"></script>
+<div th:replace="~{fragments/modal-eliminar :: modal-eliminar}"></div>
+<div th:replace="~{fragments/modal-logout :: modal-logout}"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:src="@{/js/paginacion.js}"></script>
+<script th:src="@{/js/modal-eliminar.js}"></script>
+<script th:src="@{/js/alertas.js}"></script>
+<script th:src="@{/js/modal-logout.js}"></script>
+
+</body>
+</html>

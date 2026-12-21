@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+
+<head>
+    <title>Nuevo departamento</title>
+</head>
+
+<body>
+
+<div layout:fragment="contenido">
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h3 class="mb-4">
+                Registrar departamento
+            </h3>
+
+            <form th:action="@{/departamentos/guardar}"
+                  th:object="${departamento}"
+                  method="post">
+
+                <!-- ID -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Id departamento
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{idDepartamento}"
+                           required>
+
+                </div>
+
+                <!-- NOMBRE -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nombre
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{nombre}"
+                           required>
+
+                </div>
+
+                <!-- DESCRIPCIÓN -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Descripción
+                    </label>
+
+                    <textarea class="form-control"
+                              th:field="*{descripcion}"
+                              rows="3"></textarea>
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="d-flex justify-content-between mt-4">
+
+                    <a th:href="@{/departamentos}"
+                       class="btn btn-secondary">
+
+                        <i class="bi bi-x-circle me-1"></i>
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        <i class="bi bi-check-lg me-1"></i>
+                        Guardar
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

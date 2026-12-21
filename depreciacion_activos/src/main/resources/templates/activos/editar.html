@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+
+<head>
+    <title>Editar activo</title>
+</head>
+
+<body>
+
+<div layout:fragment="contenido">
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h3 class="mb-4">
+                Editar activo
+            </h3>
+
+            <form th:action="@{/activos/actualizar}"
+                  th:object="${activo}"
+                  method="post">
+
+                <!-- ==================================================
+                     ID ACTIVO
+                     ================================================== -->
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Id activo
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{idActivo}"
+                               readonly>
+
+                    </div>
+
+
+                    <!-- NOMBRE -->
+                    <div class="col-md-8 mb-3">
+
+                        <label class="form-label">
+                            Nombre del activo
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{nombre}"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     DESCRIPCIÓN
+                     ================================================== -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Descripción
+                    </label>
+
+                    <textarea class="form-control"
+                              th:field="*{descripcion}"
+                              rows="2"></textarea>
+
+                </div>
+
+
+                <!-- ==================================================
+                     FECHA Y VALORES
+                     ================================================== -->
+                <div class="row">
+
+                    <!-- FECHA ADQUISICIÓN -->
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Fecha adquisición
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               name="fechaAdquisicion"
+                               th:value="${activo.fechaAdquisicion != null
+                                    ? #temporals.format(activo.fechaAdquisicion, 'yyyy-MM-dd')
+                                    : ''}"
+                               required>
+
+                    </div>
+
+
+                    <!-- VALOR ADQUISICIÓN -->
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Valor adquisición
+                        </label>
+
+                        <input type="number"
+                               class="form-control"
+                               name="valorAdquisicion"
+                               th:value="${activo.valorAdquisicion}"
+                               step="0.01"
+                               min="0"
+                               required>
+
+                    </div>
+
+
+                    <!-- VALOR RESIDUAL -->
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Valor residual
+                        </label>
+
+                        <input type="number"
+                               class="form-control"
+                               name="valorResidual"
+                               th:value="${activo.valorResidual}"
+                               step="0.01"
+                               min="0"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     DEPARTAMENTO / TIPO
+                     ================================================== -->
+                <div class="row">
+
+                    <!-- DEPARTAMENTO -->
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Departamento
+                        </label>
+
+                        <select class="form-select"
+                                name="departamento.idDepartamento"
+                                th:field="*{departamento.idDepartamento}"
+                                required>
+
+                            <option value="">
+                                Seleccione un departamento
+                            </option>
+
+                            <option th:each="dep : ${departamentos}"
+                                    th:value="${dep.idDepartamento}"
+                                    th:text="${dep.nombre}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- TIPO ACTIVO -->
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Tipo de activo
+                        </label>
+
+                        <select class="form-select"
+                                name="tipoActivo.idTipoActivo"
+                                th:field="*{tipoActivo.idTipoActivo}"
+                                required>
+
+                            <option value="">
+                                Seleccione un tipo
+                            </option>
+
+                            <option th:each="ta : ${tiposActivos}"
+                                    th:value="${ta.idTipoActivo}"
+                                    th:text="${ta.nombre}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     BOTONES
+                     ================================================== -->
+                <div class="d-flex justify-content-between mt-4">
+
+                    <a th:href="@{/activos}"
+                       class="btn btn-secondary">
+
+                        <i class="bi bi-x-circle me-1"></i>
+                        Cancelar
+
+                    </a>
+
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        <i class="bi bi-check-lg me-1"></i>
+                        Actualizar
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+:root {
+    /* Paleta verde uniforme estilo industrial/VS */
+    --vs-green-top: #47B835;      /* Verde brillante */
+    --vs-green-bottom: #317E25;   /* Verde oscuro */
+    --industrial-gray: #f1f5f9;   /* Gris neutro */
+    --text-main: #0f172a;         /* Color de texto principal */
+    --pulse-green: #22c55e;       /* Verde vibrante para indicador pulse */
+    --button-hover: #3e9a2f;      /* Verde para hover uniforme */
+    --button-active: #2c6a1b;     /* Verde para botones activos */
+}
+
+.alerta-flotante-container {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    z-index: 1060; /* Por encima de todo */
+    width: 350px;
+    max-width: 90vw;
+}
+body {
+    background-color: #ffffff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+}
+
+/* Header Limpio */
+.logo-industrial {
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+.logo-industrial .dot {
+    color: #E34002;
+}
+
+.system-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    background: var(--industrial-gray);
+    border-radius: 4px;
+}
+
+.pulse {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--pulse-green);
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+/* --- SIDEBAR --- */
+.sidebar-vs {
+    background: linear-gradient(180deg, var(--vs-green-top, #1e4d2b) 0%, var(--vs-green-bottom, #163a20) 100%);
+    box-shadow: inset -10px 0 20px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    height: 100vh; /* Asegura que cubra el alto de pantalla */
+}
+
+/* --- ESTILO BASE DE LINKS --- */
+.sidebar-vs .nav-link {
+    position: relative; /* Para el indicador lateral */
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 12px 15px 12px 20px !important; /* Un poco más de espacio a la izquierda */
+    border-radius: 6px !important; /* Bordes ligeramente más suaves */
+    margin-bottom: 6px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* --- EFECTO HOVER (INDICADOR + DESPLAZAMIENTO) --- */
+.sidebar-vs .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #fff !important;
+    transform: translateX(5px); /* Desplazamiento sutil a la derecha */
+}
+
+.sidebar-vs .nav-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 0%; /* Empieza invisible */
+    width: 4px;
+    background-color: #fff;
+    border-radius: 0 4px 4px 0;
+    transition: height 0.2s ease;
+}
+
+.sidebar-vs .nav-link:hover::before {
+    height: 60%; /* La barra crece verticalmente al pasar el mouse */
+}
+
+/* --- ESTADO ACTIVO --- */
+.sidebar-vs .nav-link.active {
+    background-color: var(--button-active, rgba(255,255,255,0.2)) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    font-weight: 600;
+}
+
+.sidebar-vs .nav-link.active::before {
+    height: 80%; /* Indicador más largo cuando está seleccionado */
+    background-color: #4ade80; /* Un verde neón sutil para resaltar el activo */
+}
+
+/* --- PAGINACIÓN --- */
+.pagination .active .page-link {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: #fff;
+    box-shadow: 0 3px 6px rgba(40, 167, 69, 0.3);
+}
+
+.pagination .page-link:hover {
+    background-color: #198754;
+    color: #fff;
+    transform: translateY(-2px); /* Efecto de "levante" en la paginación */
+    transition: all 0.2s;
+}
+
+/* --- BOTÓN DE SALIR (LOGOUT) --- */
+.sidebar-vs .btn-logout {
+    margin-top: auto; /* Empuja el botón al final del sidebar */
+    background-color: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 10px 15px;
+    font-size: 0.85rem;
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.sidebar-vs .btn-logout:hover {
+    background-color: #dc3545 !important; /* Rojo al hacer hover para advertir salida */
+    color: #fff !important;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+    transform: scale(1.02);
+}
+
+/* FOOTER GRIS TÉCNICO */
+.footer-industrial {
+    background-color: #1e293b;
+    color: #94a3b8;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    border-top: 1px solid #334155 !important;
+    padding: 8px 15px;
+}
+
+/* SCROLLBAR CON GRADIENTE LINEAL */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--vs-green-top) 0%, var(--vs-green-bottom) 100%);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--button-hover) 0%, var(--button-active) 100%);
+}
+
+::-webkit-scrollbar-track {
+    background: var(--industrial-gray);
+}

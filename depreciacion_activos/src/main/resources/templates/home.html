@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title>Inicio</title>
+</head>
+<body>
+<div layout:fragment="contenido">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="text-success fw-bold mb-0">Sistema de depreciación de activos</h2>
+            <p class="text-secondary small" th:text="'Periodo activo: ' + ${#dates.format(#dates.createNow(), 'MMMM yyyy')}"></p>
+        </div>
+        <div class="text-end">
+            <span class="badge bg-success px-3 py-2 shadow-sm">
+                <i class="bi bi-calendar3 me-2"></i>
+                <span th:text="${#dates.format(#dates.createNow(), 'dd/MM/yyyy')}"></span>
+            </span>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-5">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-success bg-opacity-10 p-3 rounded-circle me-3">
+                            <i class="bi bi-plus-lg text-success h4 mb-0"></i>
+                        </div>
+                        <h5 class="card-title mb-0 fw-bold">Operaciones</h5>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a th:href="@{/activos/nuevo}" class="list-group-item list-group-item-action border-0 px-0 small">
+                            <i class="bi bi-chevron-right me-2 text-success"></i>Registrar nuevo activo
+                        </a>
+                        <a th:href="@{/tipos-activos/nuevo}" class="list-group-item list-group-item-action border-0 px-0 small">
+                            <i class="bi bi-chevron-right me-2 text-success"></i>Configurar categorías
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm bg-dark text-white h-100" style="border-radius: 15px;">
+                <div class="card-body p-4 d-flex flex-column justify-content-center">
+                    <h3 class="fw-light">Bienvenido a <span class="fw-bold text-success">Spring.Val</span></h3>
+                    <p class="text-secondary mb-4">Desde aquí puedes gestionar el ciclo de vida de tus activos fijos y procesar sus depreciaciones mensuales.</p>
+                    <div class="d-flex gap-3">
+                        <a th:href="@{/activos}" class="btn btn-success px-4 shadow-sm">Ver Inventario</a>
+                        <a th:href="@{/configuracion}" class="btn btn-outline-light px-4">Ajustes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="text-secondary fw-bold mb-4 small text-uppercase">Configuración de Catálogos</h5>
+    <div class="row row-cols-2 row-cols-md-4 g-4 text-center">
+        <div class="col">
+            <a th:href="@{/departamentos}" class="text-decoration-none text-dark">
+                <div class="p-4 bg-white shadow-sm rounded-3 border-bottom border-success border-3">
+                    <i class="bi bi-building h2 text-success"></i>
+                    <p class="mb-0 mt-2 small fw-bold">Departamentos</p>
+                </div>
+            </a>
+        </div>
+        <div class="col">
+            <a th:href="@{/tipos-activos}" class="text-decoration-none text-dark">
+                <div class="p-4 bg-white shadow-sm rounded-3 border-bottom border-success border-3">
+                    <i class="bi bi-tags h2 text-success"></i>
+                    <p class="mb-0 mt-2 small fw-bold">Tipos Activo</p>
+                </div>
+            </a>
+        </div>
+        <div class="col">
+            <a th:href="@{/usuarios}" class="text-decoration-none text-dark">
+                <div class="p-4 bg-white shadow-sm rounded-3 border-bottom border-success border-3">
+                    <i class="bi bi-people h2 text-success"></i>
+                    <p class="mb-0 mt-2 small fw-bold">Usuarios</p>
+                </div>
+            </a>
+        </div>
+        <div class="col">
+            <a th:href="@{/periodos}" class="text-decoration-none text-dark">
+                <div class="p-4 bg-white shadow-sm rounded-3 border-bottom border-success border-3">
+                    <i class="bi bi-calendar-check h2 text-success"></i>
+                    <p class="mb-0 mt-2 small fw-bold">Periodos</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

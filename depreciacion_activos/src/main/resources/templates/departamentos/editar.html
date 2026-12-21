@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+
+<head>
+    <title>Editar departamento</title>
+</head>
+
+<body>
+
+<div layout:fragment="contenido">
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h3 class="mb-4">
+                Editar departamento
+            </h3>
+
+            <form th:action="@{/departamentos/actualizar}"
+                  th:object="${departamento}"
+                  method="post">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Id departamento
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{idDepartamento}"
+                           readonly>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nombre
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{nombre}"
+                           required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Descripción
+                    </label>
+
+                    <textarea class="form-control"
+                              th:field="*{descripcion}"
+                              rows="3"></textarea>
+
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+
+                    <a th:href="@{/departamentos}"
+                       class="btn btn-secondary">
+
+                        <i class="bi bi-x-circle me-1"></i>
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        <i class="bi bi-check-lg me-1"></i>
+                        Actualizar
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+
+<head>
+    <title>Editar periodo</title>
+</head>
+
+<body>
+
+<div layout:fragment="contenido">
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h3 class="mb-4">
+                Editar periodo
+            </h3>
+
+            <!-- MENSAJE DE ERROR -->
+            <div th:if="${error}"
+                 class="alert alert-danger alert-dismissible fade show"
+                 role="alert">
+
+                <i class="bi bi-exclamation-triangle me-1"></i>
+
+                <span th:text="${error}">
+                    Ocurrió un error.
+                </span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+
+            <form th:action="@{/periodos/actualizar}"
+                  th:object="${periodo}"
+                  method="post">
+
+                <!-- ==================================================
+                     ID
+                     ================================================== -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Id periodo
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="idPeriodo"
+                           name="idPeriodo"
+                           th:value="${periodo.idPeriodo}"
+                           readonly>
+
+                </div>
+
+
+                <!-- ==================================================
+                     FECHAS
+                     ================================================== -->
+
+                <div class="row">
+
+                    <!-- FECHA INICIO -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="fechaInicio"
+                               class="form-label">
+
+                            Fecha inicio
+
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               id="fechaInicio"
+                               name="fechaInicio"
+                               th:value="${periodo.fechaInicio}"
+                               required>
+
+                    </div>
+
+
+                    <!-- FECHA FIN -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="fechaFin"
+                               class="form-label">
+
+                            Fecha fin
+
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               id="fechaFin"
+                               name="fechaFin"
+                               th:value="${periodo.fechaFin}"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================================
+                     DESCRIPCIÓN
+                     ================================================== -->
+
+                <div class="mb-3">
+
+                    <label for="descripcion"
+                           class="form-label">
+
+                        Descripción
+
+                    </label>
+
+                    <textarea class="form-control"
+                              id="descripcion"
+                              name="descripcion"
+                              rows="3"
+                              th:text="${periodo.descripcion}"
+                              required></textarea>
+
+                </div>
+
+
+                <!-- ==================================================
+                     BOTONES
+                     ================================================== -->
+
+                <div class="d-flex justify-content-between mt-4">
+
+                    <a th:href="@{/periodos}"
+                       class="btn btn-secondary">
+
+                        <i class="bi bi-x-circle me-1"></i>
+
+                        Cancelar
+
+                    </a>
+
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        <i class="bi bi-check-lg me-1"></i>
+
+                        Actualizar
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

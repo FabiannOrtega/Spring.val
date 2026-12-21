@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+
+<head>
+    <title>Editar usuario</title>
+</head>
+
+<body>
+
+<div layout:fragment="contenido">
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h3 class="mb-4">
+                Editar usuario
+            </h3>
+
+            <form th:action="@{/usuarios/actualizar}"
+                  th:object="${usuario}"
+                  method="post">
+
+                <!-- ID -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Id usuario
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{idUsuario}"
+                           readonly>
+
+                </div>
+
+                <!-- Nombre y apellidos -->
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Nombre
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{nombre}"
+                               required>
+
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Primer apellido
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{primerApellido}"
+                               required>
+
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Segundo apellido
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{segundoApellido}">
+
+                    </div>
+
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Email
+                    </label>
+
+                    <input type="email"
+                           class="form-control"
+                           th:field="*{email}"
+                           required>
+
+                </div>
+
+                <!-- Contraseña -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nueva contraseña
+                    </label>
+
+                    <input type="password"
+                           class="form-control"
+                           name="password">
+
+                    <div class="form-text">
+                        Deje este campo vacío si no desea cambiar la contraseña.
+                    </div>
+
+                </div>
+
+                <!-- Departamento -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Departamento
+                    </label>
+
+                    <select class="form-select"
+                            th:field="*{departamento.idDepartamento}"
+                            required>
+
+                        <option value="">
+                            Seleccione un departamento
+                        </option>
+
+                        <option th:each="dep : ${departamentos}"
+                                th:value="${dep.idDepartamento}"
+                                th:text="${dep.nombre}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Botones -->
+                <div class="d-flex justify-content-between mt-4">
+
+                    <a th:href="@{/usuarios}"
+                       class="btn btn-secondary">
+
+                        <i class="bi bi-x-circle me-1"></i>
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        <i class="bi bi-check-lg me-1"></i>
+                        Actualizar
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title>Nuevo activo</title>
+</head>
+<body>
+
+<div layout:fragment="contenido">
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h3 class="mb-4">Registrar activo</h3>
+
+            <form th:action="@{/activos/guardar}"
+                  th:object="${activo}"
+                  method="post">
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Id activo</label>
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{idActivo}"
+                               required>
+                    </div>
+
+                    <div class="col-md-8 mb-3">
+                        <label class="form-label">Nombre del activo</label>
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{nombre}"
+                               required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Descripción</label>
+                    <textarea class="form-control"
+                              th:field="*{descripcion}"
+                              rows="2"></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Fecha adquisición</label>
+                        <input type="date"
+                               class="form-control"
+                               th:field="*{fechaAdquisicion}"
+                               required>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Valor adquisición</label>
+                        <input type="number"
+                               step="0.01"
+                               min="0"
+                               class="form-control"
+                               th:field="*{valorAdquisicion}"
+                               required>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Valor residual</label>
+                        <input type="number"
+                               step="0.01"
+                               min="0"
+                               class="form-control"
+                               th:field="*{valorResidual}"
+                               required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Departamento</label>
+                        <select class="form-select"
+                                th:field="*{departamento.idDepartamento}"
+                                required>
+                            <option value="">Seleccione un departamento</option>
+                            <option th:each="dep : ${departamentos}"
+                                    th:value="${dep.idDepartamento}"
+                                    th:text="${dep.nombre}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Tipo de activo</label>
+                        <select class="form-select"
+                                th:field="*{tipoActivo.idTipoActivo}"
+                                required>
+                            <option value="">Seleccione un tipo</option>
+                            <option th:each="ta : ${tiposActivos}"
+                                    th:value="${ta.idTipoActivo}"
+                                    th:text="${ta.nombre}">
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a th:href="@{/activos}"
+                       class="btn btn-secondary">
+                        <i class="bi bi-x-circle me-1"></i> Cancelar
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        <i class="bi bi-check-lg me-1"></i> Guardar
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

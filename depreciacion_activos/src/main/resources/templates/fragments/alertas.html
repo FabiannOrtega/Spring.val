@@ -1,0 +1,27 @@
+<div th:fragment="alertas">
+    <div class="alerta-flotante-container">
+
+        <div th:if="${success}" class="alert alert-success alert-dismissible fade show shadow-lg border-0 mb-3" role="alert">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+                <div>
+                    <strong class="me-1">¡Éxito!</strong>
+                    <div class="small" th:text="${success}">Operación realizada.</div>
+                </div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <div th:if="${error}" class="alert alert-danger alert-dismissible fade show shadow-lg border-0 mb-3" role="alert">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-exclamation-octagon-fill me-2 fs-5"></i>
+                <div>
+                    <strong class="me-1">Atención</strong>
+                    <div class="small" th:text="${error}">Hubo un problema.</div>
+                </div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+    </div>
+</div>

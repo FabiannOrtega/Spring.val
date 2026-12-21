@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title>Activos</title>
+</head>
+<body>
+
+<div layout:fragment="contenido">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Activos</h2>
+        <a th:href="@{/activos/nuevo}" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Nuevo activo
+        </a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body p-3">
+
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0 align-middle">
+                    <thead class="table-success">
+                    <tr>
+                        <th style="width: 100px;">Id</th>
+                        <th>Nombre</th>
+                        <th>Departamento</th>
+                        <th>Tipo de activo</th>
+                        <th class="text-nowrap">Fecha Adq.</th>
+                        <th class="text-end">Valor Adq.</th>
+                        <th class="text-center" style="width: 140px;">Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(activos)}">
+                        <td colspan="7" class="text-center text-muted">No hay activos registrados</td>
+                    </tr>
+
+                    <tr th:each="a : ${activos}">
+                        <td th:text="${a.idActivo}" class="text-nowrap"></td>
+                        <td th:text="${a.nombre}"></td>
+                        <td th:text="${a.nombreDepartamento}"></td>
+                        <td th:text="${a.nombreTipoActivo}"></td>
+
+                        <td th:text="${#temporals.format(a.fechaAdquisicion, 'dd/MM/yyyy')}" class="text-nowrap"></td>
+
+                        <td th:text="${'$ ' + #numbers.formatDecimal(a.valorAdquisicion, 1, 'COMMA', 2, 'POINT')}"
+                            class="text-end font-monospace"></td>
+
+                        <td class="text-center">
+                            <a th:href="@{/activos/editar/{id}(id=${a.idActivo})}"
+                               class="btn btn-warning"
+                               title="Editar"><i class="bi bi-pencil-square"></i>
+                            </a>
+                            <button type="button"
+                                    class="btn btn-sm btn-danger"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteModal"
+                                    th:data-url="@{/activos/eliminar/{id}(id=${a.idActivo})}">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

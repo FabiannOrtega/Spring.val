@@ -1,0 +1,191 @@
+:root {
+    --vs-green-top: #47B835;
+    --vs-green-bottom: #317E25;
+    --industrial-gray: #f8fafc;
+    --text-main: #0f172a;
+    --pulse-green: #22c55e;
+}
+
+/* 1. FIJAR EL CUERPO PARA EVITAR SCROLL */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at center, var(--vs-green-top) 0%, var(--vs-green-bottom) 100%);
+    height: 100vh; /* Altura fija de pantalla */
+    width: 100vw;
+    overflow: hidden; /* Bloquea el scroll */
+}
+
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* Ocupa exactamente el alto visible */
+    width: 100%;
+}
+
+/* --- Contenedor de Login --- */
+.login-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.login-card {
+    background-color: rgba(255, 255, 255, 0.96);
+    padding: 2.5rem; /* Reducido un poco para ganar espacio */
+    width: 100%;
+    max-width: 400px;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.card-accent-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #fff, var(--vs-green-top), #fff);
+}
+
+.logo-industrial {
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text-main);
+    text-align: center;
+}
+
+.logo-industrial .dot { color: #E34002; }
+
+/* --- Formulario --- */
+.form-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 0.5rem;
+}
+
+.input-group-text {
+    background-color: var(--industrial-gray);
+    border-color: #e2e8f0;
+    color: var(--vs-green-bottom);
+}
+
+.form-control {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+    border-color: #e2e8f0;
+    background-color: var(--industrial-gray);
+}
+
+.form-control:focus {
+    border-color: var(--vs-green-top);
+    box-shadow: 0 0 0 4px rgba(71, 184, 53, 0.15);
+    background-color: #fff;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 0.9rem;
+    background: linear-gradient(180deg, var(--vs-green-top) 0%, var(--vs-green-bottom) 100%);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-login:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 8px 20px rgba(49, 126, 37, 0.4);
+    transform: translateY(-2px);
+}
+
+.register-link {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.register-link a {
+    color: var(--vs-green-bottom);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* --- Ondas y Footer (Pegados al fondo) --- */
+.waves-footer-section {
+    width: 100%;
+    margin-top: auto; /* Se asegura de estar al fondo */
+}
+
+.waves {
+    position: relative;
+    width: 100%;
+    height: 60px; /* Altura fija pequeña para no empujar */
+    margin-bottom: -1px; /* Evita gap de 1px */
+    display: block;
+}
+
+.parallax > use {
+    animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+}
+.parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 7s; }
+.parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 10s; }
+.parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 13s; }
+.parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 20s; }
+
+@keyframes move-forever {
+    0% { transform: translate3d(-90px,0,0); }
+    100% { transform: translate3d(85px,0,0); }
+}
+
+.footer-industrial {
+    background-color: var(--vs-green-bottom);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 1rem 0; /* Padding reducido */
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+}
+
+.footer-status {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.pulse-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--pulse-green);
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 8px var(--pulse-green);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+/* Responsividad para pantallas muy bajas */
+@media (max-height: 650px) {
+    .login-card { padding: 1.5rem; }
+    .waves { height: 40px; }
+    h3 { margin-bottom: 1rem; }
+}

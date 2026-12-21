@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <title>Usuarios</title>
+</head>
+<body>
+
+<div layout:fragment="contenido">
+
+    <!-- TITULO + BOTON -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Usuarios</h2>
+        <a th:href="@{/usuarios/nuevo}" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Nuevo usuario
+        </a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body p-3">
+
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0">
+                    <thead class="table-success">
+                    <tr>
+                        <th>Id</th>
+                        <th>Nombre</th>
+                        <th>Primer apellido</th>
+                        <th>Segundo apellido</th>
+                        <th>Email</th>
+                        <th>Departamento</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!-- Mensaje cuando no hay usuarios -->
+                    <tr th:if="${#lists.isEmpty(usuarios)}">
+                        <td colspan="7" class="text-center text-muted">No hay usuarios registrados</td>
+                    </tr>
+
+
+                    <tr th:each="u : ${usuarios}">
+                        <td th:text="${u.idUsuario}"></td>
+                        <td th:text="${u.nombre}"></td>
+                        <td th:text="${u.primerApellido}"></td>
+                        <td th:text="${u.segundoApellido}"></td>
+                        <td th:text="${u.email}"></td>
+                        <td th:text="${u.idDepartamento}"></td>
+                        <td class="text-center">
+                            <a th:href="@{/usuarios/editar/{id}(id=${u.idUsuario})}" class="btn btn-sm btn-warning">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <button type="button"
+                                    class="btn btn-sm btn-danger"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteModal"
+                                    th:data-url="@{/usuarios/eliminar/{id}(id=${u.idUsuario})}">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

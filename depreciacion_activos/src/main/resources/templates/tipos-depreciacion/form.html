@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+
+<head>
+    <title>Nuevo tipo de depreciación</title>
+</head>
+
+<body>
+
+<div layout:fragment="contenido">
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h3 class="mb-4">
+                Registrar tipo de depreciación
+            </h3>
+
+
+            <!-- ERROR -->
+            <div th:if="${error}"
+                 class="alert alert-danger alert-dismissible fade show"
+                 role="alert">
+
+                <i class="bi bi-exclamation-triangle me-1"></i>
+
+                <span th:text="${error}">
+                    Ocurrió un error.
+                </span>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+
+            <form th:action="@{/tipos-depreciacion/guardar}"
+                  th:object="${tipoDepreciacion}"
+                  method="post">
+
+                <!-- ID -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Id tipo depreciación
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{idTipoDepreciacion}"
+                           required>
+
+                </div>
+
+
+                <!-- NOMBRE -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nombre
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{nombre}"
+                           required>
+
+                </div>
+
+
+                <!-- DESCRIPCIÓN -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Descripción
+                    </label>
+
+                    <textarea class="form-control"
+                              th:field="*{descripcion}"
+                              rows="3"></textarea>
+
+                </div>
+
+
+                <!-- BOTONES -->
+                <div class="d-flex justify-content-between mt-4">
+
+                    <a th:href="@{/tipos-depreciacion}"
+                       class="btn btn-secondary">
+
+                        <i class="bi bi-x-circle me-1"></i>
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        <i class="bi bi-check-lg me-1"></i>
+                        Guardar
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

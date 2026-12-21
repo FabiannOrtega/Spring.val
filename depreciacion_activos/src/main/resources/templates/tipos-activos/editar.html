@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+
+<head>
+    <title>Editar tipo de activo</title>
+</head>
+
+<body>
+
+<div layout:fragment="contenido">
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h3 class="mb-4">
+                Editar tipo de activo
+            </h3>
+
+            <form th:action="@{/tipos-activos/actualizar}"
+                  th:object="${tipoActivo}"
+                  method="post">
+
+                <!-- ID + NOMBRE -->
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">
+                            Id tipo de activo
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{idTipoActivo}"
+                               readonly>
+
+                    </div>
+
+                    <div class="col-md-8 mb-3">
+
+                        <label class="form-label">
+                            Nombre del tipo de activo
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{nombre}"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- VIDA ÚTIL + MÉTODO -->
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Vida útil (Años)
+                        </label>
+
+                        <input type="number"
+                               class="form-control"
+                               th:field="*{vidaUtil}"
+                               min="1"
+                               required>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Método de depreciación
+                        </label>
+
+                        <select class="form-select"
+                                th:field="*{tipoDepreciacion.idTipoDepreciacion}"
+                                required>
+
+                            <option value="">
+                                Seleccione un método...
+                            </option>
+
+                            <option th:each="td : ${tiposDepreciacion}"
+                                    th:value="${td.idTipoDepreciacion}"
+                                    th:text="${td.nombre}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOTONES -->
+                <div class="d-flex justify-content-between mt-4">
+
+                    <a th:href="@{/tipos-activos}"
+                       class="btn btn-secondary">
+
+                        <i class="bi bi-x-circle me-1"></i>
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        <i class="bi bi-check-lg me-1"></i>
+                        Actualizar
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
